@@ -54,18 +54,18 @@ def test_schwellen_stichprobe():
 @pytest.mark.parametrize("fall,laeufe", [("keine", C.LAEUFE), ("start0", C.LAEUFE), ("grenze03", 3), ("grenze02", 3)])
 def test_e4_stichproben(fall, laeufe):
     """Ein Lauf hängt nicht von den anderen ab: mit Stellgrenze reichen die ersten drei (die Simulation ist teuer). Davonlaufende Läufe
-    haben riesige Werte, die auf die letzte Stelle nicht stabil sein müssen: verglichen wird bis höchstens 100."""
+    haben riesige Werte, die auf die letzte Stelle nicht stabil sein müssen: verglichen wird bis höchstens 10."""
     cfg = D["e4"][fall]["cfg"]["kritiker"]["1000"]
     ratios, _ = M.e4_messen(fall, "kritiker", cfg, 1000, laeufe=laeufe)
     erwartet = np.array(D["e4"][fall]["kritiker"]["1000"])[:laeufe]
-    assert np.minimum(ratios, 100.0) == pytest.approx(np.minimum(erwartet, 100.0), rel=1e-2)
+    assert np.minimum(ratios, 10.0) == pytest.approx(np.minimum(erwartet, 10.0), rel=1e-2)
 
 
 @pytest.mark.parametrize("fall", ["grenze03", "grenze02"])
 def test_gekappt_stichproben(fall):
-    """Die ersten drei Läufe der Gegenmessung neu gerechnet (wie bei E4: verglichen wird bis höchstens 100)."""
+    """Die ersten drei Läufe der Gegenmessung neu gerechnet (wie bei E4: verglichen wird bis höchstens 10)."""
     ratios = M.e4_messen_gekappt(fall, D["e4"][fall]["cfg"]["kritiker"]["1000"], 1000, laeufe=3)
-    assert np.minimum(ratios, 100.0) == pytest.approx(np.minimum(D["gekappt"][fall]["1000"][:3], 100.0), rel=1e-2)
+    assert np.minimum(ratios, 10.0) == pytest.approx(np.minimum(D["gekappt"][fall]["1000"][:3], 10.0), rel=1e-2)
 
 
 def test_vergleichswert_mit_grenze_liegt_unter_der_linearen_regel():

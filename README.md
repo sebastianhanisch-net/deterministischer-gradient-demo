@@ -78,13 +78,13 @@ Abschnitt trennen lassen.
 
 | Streuung σ | Rang | instabile Läufe | q90 von J/J\* |
 |---|---|---|---|
-| 0,00 | 4 von 7 | 97 % | instabil |
+| 0,00 | 4 von 7 | fast alle | instabil |
 | 0,03 | 7 von 7 | 38 % | instabil |
 | 0,10 | 7 von 7 | 19 % | instabil |
 | 0,30 | 7 von 7 | 3 % | 1,005 |
 | 1,00 | 7 von 7 | 0 % | 1,001 |
 
-Ohne Würfeln ist u eine Funktion von x, so verrauscht x auch ist. Solange dieselbe Regel läuft, sind die Merkmale dann linear abhängig. Bei Streuung 1 klappt es; eine kleine Streuung reicht hier nicht.
+Ohne Würfeln ist u eine Funktion von x, so verrauscht x auch ist. Solange dieselbe Regel läuft, sind die Merkmale dann linear abhängig. Die Schätzung ist dann nicht bestimmt; welche Läufe genau wegkippen, hängt am Rechner. Bei Streuung 1 klappt es; eine kleine Streuung reicht hier nicht.
 
 ### Regression gegen LSTD
 

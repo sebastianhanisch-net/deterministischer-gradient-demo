@@ -92,6 +92,10 @@ def _e2(sigma, budget):
 def test_e2_tabelle(sigma):
     r = _e2(sigma, 1000)
     q90 = ev.jj(r["kz"]["q90"])
+    if sigma == 0.0:   # nicht bestimmbares Gleichungssystem: der genaue Anteil hängt am Rechner
+        assert r["rang"] == 4 and r["kz"]["instabil"] >= 0.9
+        _drin(f"| 0,00 | 4 von 7 | fast alle | {q90} |")
+        return
     _drin(f"| {ev.komma(sigma, 2)} | {r['rang']} von {r['voll']} | {ev.anteil(r['kz']['instabil'])} | {q90} |")
 
 
