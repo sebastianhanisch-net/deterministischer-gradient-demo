@@ -87,6 +87,8 @@ with st.expander("So funktioniert der Kritiker als Richtungsgeber", expanded=Tru
   Richtung des **deterministischen Gradienten**.
 * **REINFORCE** zum Vergleich: Die Regel würfelt und zieht aus den Kosten ganzer Episoden eine Richtung, ohne Kritiker für die Aktion (nur mit
   einer Basislinie).
+
+REINFORCE steht hier für ein Verfahren **in Anlehnung an** Williams (1992): Restkosten je Schritt, die Basislinie aus demselben Stapel, normierte, natürliche oder gekappte Schritte. Die Sätze der Arbeit werden nicht in Anspruch genommen.
         """
     )
 

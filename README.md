@@ -30,6 +30,8 @@ Stellgrenze) sind auf dem Zufalls-Seed 500 mit 16 Läufen gewählt (zuerst höch
 Läufen gemessen. „Ohne Würfeln“, „Regression gegen LSTD“ und die Kontrollen haben feste Einstellungen. q90 ist der Wert, unter dem 90 % der Läufe liegen. Zufall kommt nur aus SplitMix64. Die teuren
 Zählungen liegen vorgerechnet in `dgr_daten.json` (`python tools/dgr_erzeugen.py`, Prüfen mit `--check`).
 
+**Zum Namen:** „REINFORCE“ steht hier für ein Verfahren in Anlehnung an Williams (1992, Machine Learning 8, 229–256, Abschnitte 4 bis 6), nicht für dessen Verfahren unverändert: Die Demo verrechnet je Schritt die Restkosten der Episode (in der Arbeit: eine Bewertung am Episodenende, den Fall je Schritt deutet sie nur an) und schätzt die Basislinie aus demselben Stapel (dort darf die Basislinie nicht von den Ausgaben der Politik abhängen). Auch normierte, natürliche oder gekappte Schritte gehen über ihre Form hinaus (dort hängt die Schrittweite höchstens von den Gewichten und der Zeit ab). Die Sätze der Arbeit nimmt die Demo deshalb nicht in Anspruch.
+
 ## Befunde (gemessen, keine Behauptungen)
 
 ### Wie viele Schritte bis zum Ziel?
