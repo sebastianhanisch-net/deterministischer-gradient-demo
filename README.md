@@ -103,7 +103,7 @@ Bei kleiner Störung ist der Unterschied klein; erst bei starker Störung kippt 
 ### Wo die Form nicht passt
 
 Mit einer Stellgrenze |u| ≤ u_max ist die quadratische Form nicht mehr die wahre. Einstellungen unter der Grenze auf dem Zufalls-Seed 500 gewählt, auf 1000 mit 32 Läufen gemessen. Verglichen wird mit
-den simulierten Kosten der besten gekappten Regel aus einem Gitter (dieselben Würfe). Zelle: Median / q90 von J/J\*, dahinter der Anteil instabiler oder weggelaufener Läufe (Zählregel oben), wenn er nicht
+den simulierten Kosten der Gitterregel (dieselben Würfe): je Punkt eines Zustandsgitters eine Stellgröße innerhalb der Grenze, per Wertiteration berechnet, dazwischen interpoliert. Sie ist keine gekappte lineare Regel und nur näherungsweise optimal. Zelle: Median / q90 von J/J\*, dahinter der Anteil instabiler oder weggelaufener Läufe (Zählregel oben), wenn er nicht
 null ist.
 
 Der Kritiker bewertet als nächste Aktion −Kx′, nicht die gekappte, die wirklich angelegt würde. Die Gegenmessung (Spalte „gekappt“, gleiche Einstellung, nicht neu abgestimmt) kappt sie: Bei Grenze 0,3 liegt ihr

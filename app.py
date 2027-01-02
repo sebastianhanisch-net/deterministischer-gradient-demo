@@ -314,7 +314,8 @@ st.markdown(
     f"q90 {jj(laenger['q90'])}, instabil {anteil(laenger['instabil'])}."
 )
 if C.E4_GRENZE[e4_fall] is not None:
-    st.caption("Mit Stellgrenze: J/J* gegen die simulierten Kosten der besten gekappten Regel aus einem Gitter (dieselben Würfe); der Wert "
+    st.caption("Mit Stellgrenze: J/J* gegen die simulierten Kosten der Gitterregel (dieselben Würfe; je Punkt eines Zustandsgitters eine "
+               "Stellgröße innerhalb der Grenze, per Wertiteration berechnet, keine gekappte lineare Regel); der Wert "
                "kann knapp unter 1 liegen, weil das Gitter nur näherungsweise ist. Ein Lauf mit J/J* über 100 ist weggelaufen und zählt als "
                "instabil. Einstellungen unter der Grenze abgestimmt (Zufalls-Seed 500), gemessen auf 1000.")
 else:
