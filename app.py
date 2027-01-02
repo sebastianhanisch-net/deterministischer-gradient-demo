@@ -208,8 +208,8 @@ if e1_budget < cfg_r["T"] * cfg_r["E"]:
 gauss_kz = M.abstand(e1["gauss"][str(e1_budget)])
 grad_kz = M.abstand(e1["gradient"][str(e1_budget)])
 st.markdown(
-    f"**Kontrolle bei {ganz(e1_budget)} Schritten:** Derselbe Kritiker mit derselben Schrittweite und denselben Zuständen, die Richtung aber aus einem **Gauß-Score** "
-    f"(würfeln statt ableiten): Median J/J* {jj(gauss_kz['median'])}, q90 {jj(gauss_kz['q90'])}, instabil {anteil(gauss_kz['instabil'])}. "
+    f"**Kontrolle bei {ganz(e1_budget)} Schritten:** Gleiches Schätzverfahren mit gleicher Einstellung, die Richtung aber aus einem **Gauß-Score** "
+    f"(mit Streuung 0,3 würfeln statt ableiten):Median J/J* {jj(gauss_kz['median'])}, q90 {jj(gauss_kz['q90'])}, instabil {anteil(gauss_kz['instabil'])}. "
     f"Mit der Ableitung: Median {jj(grad_kz['median'])}, q90 {jj(grad_kz['q90'])}, instabil {anteil(grad_kz['instabil'])}."
 )
 st.caption("Vorgerechnet: 32 Läufe, Zufalls-Seed 1000. Jeder Punkt der Kurven hat seine eigens abgestimmte Einstellung (Abstimmung auf "

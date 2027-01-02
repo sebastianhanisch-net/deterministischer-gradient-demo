@@ -8,7 +8,7 @@ gewürfelten Aktionen und den Kosten ganzer Episoden schätzt (`gauss-politik-de
 
 ## Warum dieses Problem
 
-REINFORCE braucht am Wagen 10 000 Schritte, bis 90 % seiner Läufe höchstens 2 % über dem Optimum liegen. Ein Kritiker, der die Kosten als Funktion von Zustand **und** Aktion schätzt, weiß mehr: Er sagt, in welche Richtung sich die
+REINFORCE braucht am Wagen, gestartet bei 0,6-mal der besten Regel, 10 000 Schritte, bis 90 % seiner Läufe höchstens 2 % über dem Optimum liegen. Ein Kritiker, der die Kosten als Funktion von Zustand **und** Aktion schätzt, weiß mehr: Er sagt, in welche Richtung sich die
 Aktion ändern muss. Die Idee steht hinter Verfahren wie DDPG; DDPG selbst braucht neuronale Netze, Zielnetze und Speicher und wird hier nicht gebaut.
 
 ## Modell
@@ -67,7 +67,7 @@ Beim Doppelwagen sind bei 64 und 256 Schritten 3 % der Kritiker-Läufe instabil.
 
 - **Natürlicher Schritt:** am Wagen bei 64 Schritten Median 1,003, q90 1,014, kein Lauf instabil.
 - **Deterministischer Gradient:** am Wagen sind bei 64 bis 1 000 Schritten 12 bis 16 % der Läufe instabil, obwohl der Median bei 1 000 Schritten 1,000 ist.
-- **Kontrolle Gauß-Score** (derselbe Kritiker und dieselben Zustände, Richtung gewürfelt statt abgeleitet): am Wagen 19 bis 25 % instabil bei 64 bis 1 000 Schritten, Median bei 64 Schritten 1,050 statt 1,022.
+- **Kontrolle Gauß-Score** (gleiches Schätzverfahren und gleiche Einstellung, Richtung mit Streuung 0,3 gewürfelt statt abgeleitet): am Wagen 19 bis 25 % instabil bei 64 bis 1 000 Schritten, Median bei 64 Schritten 1,050 statt 1,022.
   Die Einstellung wurde für den deterministischen Gradienten gewählt, nicht für den Score. Auch mit dem Score liegt der Kritiker bei 256 Schritten im Median weit vor REINFORCE (Wagen, Median 1,003 gegen
   1,171), ist dort aber in 25 % der Läufe instabil. Der Vorsprung im Median hängt also nicht daran, dass die Richtung abgeleitet statt gewürfelt wird.
 - **Ohne alte Daten** (nur die letzten 20 Schritte): der Sprung ist bei 4 000 Schritten in 50 % der Läufe instabil, mit allen Daten in keinem. Der Gradient (Takt 50) ist ohne alte Daten bei 4 000
@@ -140,7 +140,7 @@ bei Grenze 0,2 die Werte 1,112 / 1,622 (bei 16 000: 1,077 / 1,788). Bei Grenze 0
 | skalar, s = 2,0 | 1,003 / instabil, 16 % instabil | 1,004 / 1,202 |
 | skalar, a = 1,3 | 1,000 / 1,003, 3 % instabil | 1,028 / 1,314 |
 
-Der Median des Kritikers liegt in allen sechs Fällen höchstens 0,3 % über dem Optimum, aber in drei Fällen sind einzelne Läufe instabil.
+Der Median des Kritikers liegt in allen sechs Fällen höchstens 0,3 % über dem Optimum, aber in drei Fällen sind Läufe instabil (3 %, 6 % und 16 %).
 
 ### Handbeispiel (skalar, a = b = q = r = 1)
 
@@ -155,7 +155,7 @@ Gegenüber früheren Vormessungen, neu gemessen mit dem Code der Demo:
 
 - Die Schwelle 2 % erreicht der Kritiker in 40 bis 60 Schritten (fünf Zufalls-Seeds, neue Schätzung alle 20 Schritte). Eine frühere Messung nannte 30 Schritte bei Schätzung alle 10; das hielt nicht auf allen
   Zufalls-Seeds.
-- Der Gauß-Score mit demselben Kritiker ist am Wagen öfter instabil als der deterministische Gradient (Zahlen oben). Er nutzt dabei dessen Einstellung.
+- Der Gauß-Score mit demselben Schätzverfahren ist am Wagen öfter instabil als der deterministische Gradient (Zahlen oben). Er nutzt dabei dessen Einstellung.
 - Unter der Stellgrenze 0,3 liegt der Kritiker (ungekappt) im Median bei 1,06 bis 1,07, früher waren es 1,02 bis 1,03. Damals war die Einstellung am Messseed abgelesen worden; hier wird sie auf dem Zufalls-Seed 500
   gewählt und auf 1000 gemessen.
 - REINFORCE liegt unter der Grenze 0,3 bei 1,02, früher waren es 1,00 (anderes Abstimmraster, anders gemessener Vergleichswert).

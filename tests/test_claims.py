@@ -151,7 +151,7 @@ def test_brechen():
 
 def test_reinforce_braucht_10000_schritte_bis_2_prozent():
     assert set(M.schwellen_aus_daten(D)[1.02]["reinforce"]) == {10000}
-    _drin("REINFORCE braucht am Wagen 10 000 Schritte, bis 90 % seiner Läufe höchstens 2 % über dem Optimum liegen")
+    _drin("REINFORCE braucht am Wagen, gestartet bei 0,6-mal der besten Regel, 10 000 Schritte, bis 90 % seiner Läufe höchstens 2 % über dem Optimum liegen")
 
 
 def test_lstd_instabil_ueber_die_fuenf_seeds():

@@ -1,9 +1,10 @@
-"""Kontrolle „Gauß-Score“: derselbe Kritiker wie beim deterministischen Gradienten, aber die Richtung kommt aus dem Score einer Gauß-Politik.
+"""Kontrolle „Gauß-Score“: dasselbe Schätzverfahren wie beim deterministischen Gradienten, aber die Richtung kommt aus dem Score einer Gauß-Politik.
 
 Der deterministische Gradient leitet den Kritiker nach der Aktion ab. Hier wird stattdessen an jedem bisher gesehenen Zustand eine Aktion aus
 N(-Kx, sg^2) gewürfelt, der Kritiker dort ausgewertet und die Richtung aus dem Score gebildet (Basislinie: der Kritiker an der Stelle -Kx, sie
-hängt nicht vom gewürfelten Wert ab). Zustände (alle, wie beim Gradienten), Schrittweite, Takt `jede` und Kappung `dmax` sind dieselben. So
-unterscheidet sich die Kontrolle nur darin, dass die Richtung gewürfelt statt abgeleitet wird."""
+hängt nicht vom gewürfelten Wert ab). Auswahl der Zustände (alle bisher gesehenen), Schrittweite, Takt `jede` und Kappung `dmax` sind gleich.
+Im Verfahren unterscheidet sich die Kontrolle darin, dass die Richtung gewürfelt statt abgeleitet wird (Streuung `SG`, ein Wurf je Zustand); ab
+der ersten Änderung laufen die Regeln und damit die Daten auseinander."""
 
 import numpy as np
 
